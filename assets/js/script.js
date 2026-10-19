@@ -9,21 +9,22 @@
    01. PAGE LOADER
 ========================================================= */
 
-window.addEventListener("load", function () {
+(function hideLoaderOnReady() {
 
-    const loader = document.getElementById("pageLoader");
-
-    if (loader) {
-
-        setTimeout(() => {
-
+    function hideLoader() {
+        const loader = document.getElementById("pageLoader");
+        if (loader) {
             loader.classList.add("hide");
-
-        }, 700);
-
+        }
     }
 
-});
+    window.addEventListener("load", function () {
+        setTimeout(hideLoader, 700);
+    });
+
+    setTimeout(hideLoader, 3000);
+
+})();
 
 
 /* =========================================================
@@ -32,10 +33,7 @@ window.addEventListener("load", function () {
 
 document.addEventListener("DOMContentLoaded", function () {
 
-
-    /* =====================================================
-       03. TYPING ANIMATION
-    ===================================================== */
+    /* ================= TYPING ANIMATION ================= */
 
     const typingText = document.getElementById("typingText");
 
@@ -51,11 +49,11 @@ document.addEventListener("DOMContentLoaded", function () {
     let characterIndex = 0;
     let isDeleting = false;
 
-
     function typeEffect() {
 
-        const currentWord = typingWords[wordIndex];
+        if (!typingText) return;
 
+        const currentWord = typingWords[wordIndex];
 
         if (!isDeleting) {
 
@@ -64,15 +62,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             characterIndex++;
 
-
             if (characterIndex === currentWord.length) {
-
                 isDeleting = true;
-
                 setTimeout(typeEffect, 1800);
-
                 return;
-
             }
 
         } else {
@@ -82,1651 +75,1036 @@ document.addEventListener("DOMContentLoaded", function () {
 
             characterIndex--;
 
-
             if (characterIndex === 0) {
-
                 isDeleting = false;
-
                 wordIndex++;
-
                 if (wordIndex >= typingWords.length) {
                     wordIndex = 0;
                 }
-
             }
 
         }
 
-
-        const typingSpeed =
-            isDeleting ? 50 : 90;
-
-
-        setTimeout(
-            typeEffect,
-            typingSpeed
-        );
-
+        const typingSpeed = isDeleting ? 50 : 90;
+        setTimeout(typeEffect, typingSpeed);
     }
-
 
     if (typingText) {
-        setTimeout(
-            typeEffect,
-            1000
-        );
+        setTimeout(typeEffect, 1000);
     }
 
 
-    /* =====================================================
-       04. NAVBAR SCROLL EFFECT
-    ===================================================== */
+    /* ================= NAVBAR SCROLL EFFECT ================= */
 
-    const navbar =
-        document.getElementById("mainNavbar");
-
+    const navbar = document.getElementById("mainNavbar");
 
     function navbarScroll() {
-
-        if (!navbar) {
-            return;
-        }
-
-
+        if (!navbar) return;
         if (window.scrollY > 50) {
-
             navbar.classList.add("scrolled");
-
         } else {
-
             navbar.classList.remove("scrolled");
-
         }
-
     }
 
-
-    window.addEventListener(
-        "scroll",
-        navbarScroll
-    );
-
-
+    window.addEventListener("scroll", navbarScroll);
     navbarScroll();
 
 
-    /* =====================================================
-       05. SCROLL PROGRESS BAR
-    ===================================================== */
+    /* ================= SCROLL PROGRESS BAR ================= */
 
-    const scrollProgress =
-        document.getElementById("scrollProgress");
-
+    const scrollProgress = document.getElementById("scrollProgress");
 
     function updateScrollProgress() {
 
-        if (!scrollProgress) {
-            return;
-        }
+        if (!scrollProgress) return;
 
-
-        const scrollTop =
-            window.scrollY;
-
+        const scrollTop = window.scrollY;
 
         const documentHeight =
             document.documentElement.scrollHeight -
             document.documentElement.clientHeight;
 
+        if (documentHeight <= 0) return;
 
-        if (documentHeight <= 0) {
-            return;
-        }
+        const scrollPercentage = (scrollTop / documentHeight) * 100;
 
-
-        const scrollPercentage =
-            (scrollTop / documentHeight) * 100;
-
-
-        scrollProgress.style.width =
-            scrollPercentage + "%";
-
+        scrollProgress.style.width = scrollPercentage + "%";
     }
 
-
-    window.addEventListener(
-        "scroll",
-        updateScrollProgress
-    );
-
-
+    window.addEventListener("scroll", updateScrollProgress);
     updateScrollProgress();
 
 
-    /* =====================================================
-       06. ACTIVE NAVIGATION LINK
-    ===================================================== */
+    /* ================= ACTIVE NAV LINK ================= */
 
-    const sections =
-        document.querySelectorAll(
-            "section[id]"
-        );
-
-
-    const navLinks =
-        document.querySelectorAll(
-            ".nav-link"
-        );
-
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-link");
 
     function updateActiveNav() {
 
-        const scrollPosition =
-            window.scrollY + 150;
-
+        const scrollPosition = window.scrollY + 150;
 
         sections.forEach(section => {
 
-            const sectionTop =
-                section.offsetTop;
-
-
-            const sectionHeight =
-                section.offsetHeight;
-
-
-            const sectionId =
-                section.getAttribute("id");
-
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            const sectionId = section.getAttribute("id");
 
             if (
                 scrollPosition >= sectionTop &&
                 scrollPosition < sectionTop + sectionHeight
             ) {
 
-                navLinks.forEach(link => {
+                navLinks.forEach(link => link.classList.remove("active"));
 
-                    link.classList.remove(
-                        "active"
-                    );
+                const activeLink = document.querySelector(
+                    `.nav-link[href="#${sectionId}"]`
+                );
 
-                });
-
-
-                const activeLink =
-                    document.querySelector(
-                        `.nav-link[href="#${sectionId}"]`
-                    );
-
-
-                if (activeLink) {
-
-                    activeLink.classList.add(
-                        "active"
-                    );
-
-                }
-
+                if (activeLink) activeLink.classList.add("active");
             }
-
         });
-
     }
 
-
-    window.addEventListener(
-        "scroll",
-        updateActiveNav
-    );
-
-
+    window.addEventListener("scroll", updateActiveNav);
     updateActiveNav();
 
 
-    /* =====================================================
-       07. MOBILE NAVBAR AUTO CLOSE
-    ===================================================== */
+    /* ================= MOBILE NAV AUTO CLOSE ================= */
 
-    const navbarMenu =
-        document.getElementById(
-            "navbarMenu"
-        );
-
+    const navbarMenu = document.getElementById("navbarMenu");
 
     navLinks.forEach(link => {
 
-        link.addEventListener(
-            "click",
-            function () {
+        link.addEventListener("click", function () {
 
-                if (
-                    window.innerWidth < 992 &&
-                    navbarMenu &&
-                    navbarMenu.classList.contains("show")
-                ) {
-
-                    const toggleButton =
-                        document.querySelector(
-                            ".navbar-toggler"
-                        );
-
-
-                    if (toggleButton) {
-
-                        toggleButton.click();
-
-                    }
-
-                }
-
+            if (
+                window.innerWidth < 992 &&
+                navbarMenu &&
+                navbarMenu.classList.contains("show")
+            ) {
+                const toggleButton =
+                    document.querySelector(".navbar-toggler");
+                if (toggleButton) toggleButton.click();
             }
-        );
-
+        });
     });
 
 
-    /* =====================================================
-       08. NUMBER COUNTER ANIMATION
-    ===================================================== */
+    /* ================= NUMBER COUNTER ================= */
 
-    const counters =
-        document.querySelectorAll(
-            "[data-count]"
-        );
-
-
+    const counters = document.querySelectorAll("[data-count]");
     let countersStarted = false;
-
 
     function startCounters() {
 
-        if (countersStarted) {
-            return;
-        }
+        if (countersStarted) return;
 
-
-        const statsSection =
-            document.querySelector(
-                ".hero-stats"
-            );
-
-
-        if (!statsSection) {
-            return;
-        }
-
+        const statsSection = document.querySelector(".hero-stats");
+        if (!statsSection) return;
 
         const sectionPosition =
             statsSection.getBoundingClientRect().top;
-
-
-        const screenPosition =
-            window.innerHeight * 0.85;
-
+        const screenPosition = window.innerHeight * 0.85;
 
         if (sectionPosition < screenPosition) {
 
             countersStarted = true;
 
-
             counters.forEach(counter => {
 
-                const target =
-                    Number(
-                        counter.getAttribute(
-                            "data-count"
-                        )
-                    );
-
-
+                const target = Number(counter.getAttribute("data-count"));
                 let current = 0;
-
                 const duration = 1500;
-
                 const intervalTime = 20;
-
-
-                const increment =
-                    target /
-                    (duration / intervalTime);
-
+                const increment = target / (duration / intervalTime);
 
                 const suffix =
-                    counter.textContent.includes("%")
-                        ? "%"
-                        : "+";
+                    counter.textContent.includes("%") ? "%" : "+";
 
+                const counterInterval = setInterval(() => {
 
-                const counterInterval =
-                    setInterval(() => {
+                    current += increment;
 
-                        current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(counterInterval);
+                    }
 
+                    counter.textContent =
+                        Math.floor(current) + suffix;
 
-                        if (current >= target) {
-
-                            current = target;
-
-                            clearInterval(
-                                counterInterval
-                            );
-
-                        }
-
-
-                        counter.textContent =
-                            Math.floor(current) +
-                            suffix;
-
-                    }, intervalTime);
-
+                }, intervalTime);
             });
-
         }
-
     }
 
-
-    window.addEventListener(
-        "scroll",
-        startCounters
-    );
-
-
+    window.addEventListener("scroll", startCounters);
     startCounters();
 
 
-    /* =====================================================
-       09. SKILL BAR ANIMATION
-    ===================================================== */
+    /* ================= PROJECT FILTER ================= */
 
-    const skillBars =
-        document.querySelectorAll(
-            ".skill-bar span"
-        );
-
-
-    let skillsAnimated = false;
-
-
-    function animateSkills() {
-
-        if (skillsAnimated) {
-            return;
-        }
-
-
-        const skillsSection =
-            document.getElementById(
-                "skills"
-            );
-
-
-        if (!skillsSection) {
-            return;
-        }
-
-
-        const sectionPosition =
-            skillsSection.getBoundingClientRect().top;
-
-
-        const screenPosition =
-            window.innerHeight * 0.85;
-
-
-        if (sectionPosition < screenPosition) {
-
-            skillsAnimated = true;
-
-
-            skillBars.forEach(bar => {
-
-                const width =
-                    bar.style.width;
-
-
-                bar.style.width = "0";
-
-
-                setTimeout(() => {
-
-                    bar.style.width =
-                        width;
-
-                }, 150);
-
-            });
-
-        }
-
-    }
-
-
-    window.addEventListener(
-        "scroll",
-        animateSkills
-    );
-
-
-    animateSkills();
-
-
-    /* =====================================================
-       10. PROJECT FILTER
-    ===================================================== */
-
-    const filterButtons =
-        document.querySelectorAll(
-            ".filter-btn"
-        );
-
-
-    const projectCards =
-        document.querySelectorAll(
-            ".project-card-wrapper"
-        );
-
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card-wrapper");
 
     filterButtons.forEach(button => {
 
-        button.addEventListener(
-            "click",
-            function () {
+        button.addEventListener("click", function () {
 
-                filterButtons.forEach(btn => {
+            filterButtons.forEach(btn => btn.classList.remove("active"));
+            this.classList.add("active");
 
-                    btn.classList.remove(
-                        "active"
-                    );
+            const filter = this.getAttribute("data-filter");
 
-                });
+            projectCards.forEach(card => {
 
+                const category = card.getAttribute("data-category");
+                const categoryList = category ? category.split(" ") : [];
 
-                this.classList.add(
-                    "active"
-                );
-
-
-                const filter =
-                    this.getAttribute(
-                        "data-filter"
-                    );
-
-
-                projectCards.forEach(card => {
-
-                    const category =
-                        card.getAttribute(
-                            "data-category"
-                        );
-
-
-                    const categoryList =
-                        category
-                            ? category.split(" ")
-                            : [];
-
-
-                    if (
-                        filter === "all" ||
-                        categoryList.includes(
-                            filter
-                        )
-                    ) {
-
-                        card.classList.remove(
-                            "hide-project"
-                        );
-
-                    } else {
-
-                        card.classList.add(
-                            "hide-project"
-                        );
-
-                    }
-
-                });
-
-            }
-        );
-
+                if (
+                    filter === "all" ||
+                    categoryList.includes(filter)
+                ) {
+                    card.classList.remove("hide-project");
+                } else {
+                    card.classList.add("hide-project");
+                }
+            });
+        });
     });
 
 
-    /* =====================================================
-       11. PROJECT MODAL ELEMENTS
-    ===================================================== */
+    /* =========================================================
+       FEEDBACK MODAL LOGIC
+       ========================================================= */
 
-    const projectModal =
-        document.getElementById(
-            "projectModal"
-        );
+    const feedbackModal = document.getElementById("feedbackModal");
+    const feedbackModalOverlay = document.getElementById("feedbackModalOverlay");
+    const feedbackModalClose = document.getElementById("feedbackModalClose");
+    const feedbackForm = document.getElementById("feedbackForm");
+    const feedbackProjectName = document.getElementById("feedbackProjectName");
+    const feedbackSuccess = document.getElementById("feedbackSuccess");
+    const ratingStars = document.querySelectorAll("#ratingStars i");
+    const ratingLabel = document.getElementById("ratingLabel");
 
-
-    const modalOverlay =
-        document.getElementById(
-            "modalOverlay"
-        );
-
-
-    const modalClose =
-        document.getElementById(
-            "modalClose"
-        );
+    let selectedRating = 0;
 
 
-    const modalImage =
-        document.getElementById(
-            "modalProjectImage"
-        );
+    /* ============ Open Feedback Modal ============ */
+
+    function openFeedbackModal(projectTitle) {
+
+        if (!feedbackModal) return;
+
+        if (feedbackProjectName) {
+            feedbackProjectName.textContent = projectTitle || "this project";
+        }
+
+        if (feedbackForm) feedbackForm.reset();
+        selectedRating = 0;
+        updateStars(0);
+
+        if (ratingLabel) {
+            ratingLabel.textContent = "Tap a star to rate";
+            ratingLabel.classList.remove("active");
+        }
+
+        if (feedbackSuccess) {
+            feedbackSuccess.classList.remove("show");
+        }
+
+        feedbackModal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
 
 
-    const modalVideo =
-        document.getElementById(
-            "modalProjectVideo"
-        );
+    /* ============ Close Feedback Modal ============ */
+
+    function closeFeedbackModal() {
+
+        if (!feedbackModal) return;
+
+        feedbackModal.classList.remove("active");
+        document.body.style.overflow = "";
+    }
 
 
-    const modalImageContainer =
-        document.querySelector(
-            ".modal-image"
-        );
+    /* ============ Attach to all Feedback buttons (bottom text-btns) ============ */
 
+    const feedbackButtons = document.querySelectorAll("[data-feedback]");
+
+    feedbackButtons.forEach(btn => {
+
+        btn.addEventListener("click", function (e) {
+
+            e.preventDefault();
+
+            const projectTitle = this.getAttribute("data-project-title") || "";
+
+            openFeedbackModal(projectTitle);
+        });
+    });
+
+
+    /* ============ Close events ============ */
+
+    if (feedbackModalClose) {
+        feedbackModalClose.addEventListener("click", closeFeedbackModal);
+    }
+
+    if (feedbackModalOverlay) {
+        feedbackModalOverlay.addEventListener("click", closeFeedbackModal);
+    }
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && feedbackModal && feedbackModal.classList.contains("active")) {
+            closeFeedbackModal();
+        }
+    });
+
+
+    /* ============ Star Rating ============ */
+
+    const ratingLabels = {
+        1: "Poor",
+        2: "Fair",
+        3: "Good",
+        4: "Very Good",
+        5: "Excellent"
+    };
+
+    function updateStars(rating) {
+
+        ratingStars.forEach(star => {
+
+            const starRating = Number(star.getAttribute("data-rating"));
+
+            if (starRating <= rating) {
+                star.classList.add("active");
+            } else {
+                star.classList.remove("active");
+            }
+        });
+    }
+
+
+    ratingStars.forEach(star => {
+
+        star.addEventListener("mouseenter", function () {
+
+            const hoverRating = Number(this.getAttribute("data-rating"));
+
+            ratingStars.forEach(s => {
+                const sr = Number(s.getAttribute("data-rating"));
+                if (sr <= hoverRating) {
+                    s.classList.add("hovered");
+                } else {
+                    s.classList.remove("hovered");
+                }
+            });
+        });
+
+
+        star.addEventListener("click", function () {
+
+            selectedRating = Number(this.getAttribute("data-rating"));
+
+            updateStars(selectedRating);
+
+            if (ratingLabel) {
+                ratingLabel.textContent = ratingLabels[selectedRating];
+                ratingLabel.classList.add("active");
+            }
+        });
+    });
+
+
+    const ratingStarsContainer = document.getElementById("ratingStars");
+
+    if (ratingStarsContainer) {
+        ratingStarsContainer.addEventListener("mouseleave", function () {
+            ratingStars.forEach(s => s.classList.remove("hovered"));
+        });
+    }
+
+
+    /* ============ Feedback Form Submit ============ */
+
+    if (feedbackForm) {
+
+        feedbackForm.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            const name = document.getElementById("feedbackName").value.trim();
+            const email = document.getElementById("feedbackEmail").value.trim();
+            const message = document.getElementById("feedbackMessage").value.trim();
+
+            if (!name || !email || !message) return;
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) return;
+
+            if (feedbackSuccess) {
+                feedbackSuccess.classList.add("show");
+            }
+
+            feedbackForm.reset();
+            selectedRating = 0;
+            updateStars(0);
+
+            if (ratingLabel) {
+                ratingLabel.textContent = "Tap a star to rate";
+                ratingLabel.classList.remove("active");
+            }
+
+            setTimeout(() => {
+                closeFeedbackModal();
+            }, 2500);
+        });
+    }
+
+
+    /* ================= PROJECT DETAILS MODAL ================= */
+
+    const projectModal = document.getElementById("projectModal");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalClose = document.getElementById("modalClose");
+    const modalImage = document.getElementById("modalProjectImage");
+    const modalVideo = document.getElementById("modalProjectVideo");
+    const modalImageContainer = document.querySelector(".modal-image");
+    const modalNumber = document.getElementById("modalProjectNumber");
+    const modalTitle = document.getElementById("modalProjectTitle");
+    const modalDescription = document.getElementById("modalProjectDescription");
+    const modalTech = document.getElementById("modalProjectTech");
+    const modalGithub = document.getElementById("modalGithub");
+    const modalImageLiveBtn = document.getElementById("modalImageLiveBtn");
+
+    /* Current project being shown in the modal */
+    let currentProjectTitle = "";
+    let currentProjectId = "";
 
     let modalYouTubeIframe = null;
 
 
-    const modalNumber =
-        document.getElementById(
-            "modalProjectNumber"
-        );
-
-
-    const modalTitle =
-        document.getElementById(
-            "modalProjectTitle"
-        );
-
-
-    const modalDescription =
-        document.getElementById(
-            "modalProjectDescription"
-        );
-
-
-    const modalTech =
-        document.getElementById(
-            "modalProjectTech"
-        );
-
-
-    const modalGithub =
-        document.getElementById(
-            "modalGithub"
-        );
-
-
-    const modalLive =
-        document.getElementById(
-            "modalLive"
-        );
-
-
-    /* =====================================================
-       12. YOUTUBE URL DETECTOR
-    ===================================================== */
-
     function isYouTubeVideo(url) {
-
-        if (!url) {
-            return false;
-        }
-
-
-        return (
-            url.includes("youtube.com") ||
-            url.includes("youtu.be")
-        );
-
+        if (!url) return false;
+        return (url.includes("youtube.com") || url.includes("youtu.be"));
     }
 
-
-    /* =====================================================
-       13. CONVERT YOUTUBE URL TO EMBED URL
-    ===================================================== */
 
     function getYouTubeEmbedUrl(url) {
 
-        if (!url) {
-            return "";
-        }
-
+        if (!url) return "";
 
         let videoId = "";
 
-
         if (url.includes("youtu.be/")) {
-
-            videoId =
-                url
-                    .split("youtu.be/")[1]
-                    .split("?")[0]
-                    .split("&")[0];
-
+            videoId = url.split("youtu.be/")[1].split("?")[0].split("&")[0];
+        } else if (url.includes("watch?v=")) {
+            videoId = url.split("watch?v=")[1].split("&")[0];
+        } else if (url.includes("/embed/")) {
+            videoId = url.split("/embed/")[1].split("?")[0].split("&")[0];
         }
 
+        if (!videoId) return "";
 
-        else if (url.includes("watch?v=")) {
-
-            videoId =
-                url
-                    .split("watch?v=")[1]
-                    .split("&")[0];
-
-        }
-
-
-        else if (url.includes("/embed/")) {
-
-            videoId =
-                url
-                    .split("/embed/")[1]
-                    .split("?")[0]
-                    .split("&")[0];
-
-        }
-
-
-        if (!videoId) {
-            return "";
-        }
-
-
-        return (
-            `https://www.youtube.com/embed/${videoId}?rel=0`
-        );
-
+        return `https://www.youtube.com/embed/${videoId}?rel=0`;
     }
 
-
-    /* =====================================================
-       14. CREATE YOUTUBE IFRAME
-    ===================================================== */
 
     function createYouTubeIframe(videoUrl) {
 
-        if (!modalImageContainer) {
-            return;
-        }
-
+        if (!modalImageContainer) return;
 
         if (modalYouTubeIframe) {
-
             modalYouTubeIframe.remove();
-
             modalYouTubeIframe = null;
-
         }
 
+        const embedUrl = getYouTubeEmbedUrl(videoUrl);
+        if (!embedUrl) return;
 
-        const embedUrl =
-            getYouTubeEmbedUrl(
-                videoUrl
-            );
+        modalYouTubeIframe = document.createElement("iframe");
+        modalYouTubeIframe.src = embedUrl;
+        modalYouTubeIframe.title = "YouTube video player";
+        modalYouTubeIframe.setAttribute("frameborder", "0");
+        modalYouTubeIframe.setAttribute("allow",
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        modalYouTubeIframe.setAttribute("allowfullscreen", "");
+        modalYouTubeIframe.style.width = "100%";
+        modalYouTubeIframe.style.height = "100%";
+        modalYouTubeIframe.style.border = "0";
+        modalYouTubeIframe.style.display = "block";
+        modalYouTubeIframe.style.background = "#000";
 
-
-        if (!embedUrl) {
-            return;
-        }
-
-
-        modalYouTubeIframe =
-            document.createElement(
-                "iframe"
-            );
-
-
-        modalYouTubeIframe.src =
-            embedUrl;
-
-
-        modalYouTubeIframe.title =
-            "YouTube video player";
-
-
-        modalYouTubeIframe.setAttribute(
-            "frameborder",
-            "0"
-        );
-
-
-        modalYouTubeIframe.setAttribute(
-            "allow",
-            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        );
-
-
-        modalYouTubeIframe.setAttribute(
-            "allowfullscreen",
-            ""
-        );
-
-
-        modalYouTubeIframe.style.width =
-            "100%";
-
-
-        modalYouTubeIframe.style.height =
-            "100%";
-
-
-        modalYouTubeIframe.style.border =
-            "0";
-
-
-        modalYouTubeIframe.style.display =
-            "block";
-
-
-        modalYouTubeIframe.style.background =
-            "#000";
-
-
-        modalYouTubeIframe.style.objectFit =
-            "contain";
-
-
-        modalImageContainer.appendChild(
-            modalYouTubeIframe
-        );
-
+        modalImageContainer.appendChild(modalYouTubeIframe);
     }
 
-
-    /* =====================================================
-       15. REMOVE YOUTUBE IFRAME
-    ===================================================== */
 
     function removeYouTubeIframe() {
-
         if (modalYouTubeIframe) {
-
-            modalYouTubeIframe.src =
-                "about:blank";
-
-
+            modalYouTubeIframe.src = "about:blank";
             modalYouTubeIframe.remove();
-
             modalYouTubeIframe = null;
-
         }
-
     }
 
 
-    /* =====================================================
-       16. OPEN PROJECT MODAL
-    ===================================================== */
-
-    const projectButtons =
-        document.querySelectorAll(
-            "[data-project]"
-        );
-
+    const projectButtons = document.querySelectorAll("[data-project]");
 
     projectButtons.forEach(button => {
 
-        button.addEventListener(
-            "click",
-            function () {
+        button.addEventListener("click", function () {
 
-                const projectId =
-                    this.getAttribute(
-                        "data-project"
-                    );
+            const projectId = this.getAttribute("data-project");
+            const project = window.projects && window.projects[projectId];
 
+            if (!project) return;
 
-                const project =
-                    projects[projectId];
+            /* Save current project details for feedback */
 
+            currentProjectTitle = project.title;
+            currentProjectId = projectId;
 
-                if (!project) {
-                    return;
-                }
+            removeYouTubeIframe();
 
+            if (modalVideo) {
+                modalVideo.pause();
+                modalVideo.removeAttribute("src");
+                modalVideo.load();
+                modalVideo.style.display = "none";
+            }
 
-                /* =========================================
-                   RESET PREVIOUS MEDIA
-                ========================================= */
-
-                removeYouTubeIframe();
+            if (modalImage) modalImage.style.display = "none";
 
 
-                if (modalVideo) {
+            if (project.isVideo && project.video) {
 
-                    modalVideo.pause();
-
-                    modalVideo.removeAttribute(
-                        "src"
-                    );
-
+                if (isYouTubeVideo(project.video)) {
+                    createYouTubeIframe(project.video);
+                } else if (modalVideo) {
+                    modalVideo.style.display = "block";
+                    modalVideo.src = project.video;
+                    if (project.image) modalVideo.poster = project.image;
+                    modalVideo.muted = true;
                     modalVideo.load();
-
-                    modalVideo.style.display =
-                        "none";
-
+                    modalVideo.play().catch(() => {});
                 }
 
+            } else {
 
                 if (modalImage) {
-
-                    modalImage.style.display =
-                        "none";
-
+                    modalImage.style.display = "block";
+                    modalImage.src = project.image;
+                    modalImage.alt = project.title;
                 }
-
-
-                /* =========================================
-                   VIDEO / YOUTUBE / IMAGE LOGIC
-                ========================================= */
-
-                if (
-                    project.isVideo &&
-                    project.video
-                ) {
-
-
-                    /* =====================================
-                       YOUTUBE VIDEO
-                    ===================================== */
-
-                    if (
-                        isYouTubeVideo(
-                            project.video
-                        )
-                    ) {
-
-                        createYouTubeIframe(
-                            project.video
-                        );
-
-                    }
-
-
-                    /* =====================================
-                       LOCAL MP4 VIDEO
-                    ===================================== */
-
-                    else if (modalVideo) {
-
-                        modalVideo.style.display =
-                            "block";
-
-
-                        modalVideo.src =
-                            project.video;
-
-
-                        if (project.image) {
-
-                            modalVideo.poster =
-                                project.image;
-
-                        }
-
-
-                        modalVideo.muted =
-                            true;
-
-
-                        modalVideo.load();
-
-
-                        modalVideo.play().catch(() => {
-
-                            /*
-                               Browser autoplay blocked.
-                               User can press play manually.
-                            */
-
-                        });
-
-                    }
-
-                }
-
-
-                /* =========================================
-                   IMAGE PROJECT
-                ========================================= */
-
-                else {
-
-                    if (modalImage) {
-
-                        modalImage.style.display =
-                            "block";
-
-
-                        modalImage.src =
-                            project.image;
-
-
-                        modalImage.alt =
-                            project.title;
-
-                    }
-
-                }
-
-
-                /* =========================================
-                   PROJECT NUMBER
-                ========================================= */
-
-                if (modalNumber) {
-
-                    modalNumber.textContent =
-                        project.number;
-
-                }
-
-
-                /* =========================================
-                   PROJECT TITLE
-                ========================================= */
-
-                if (modalTitle) {
-
-                    modalTitle.textContent =
-                        project.title;
-
-                }
-
-
-                /* =========================================
-                   PROJECT DESCRIPTION
-                ========================================= */
-
-                if (modalDescription) {
-
-                    modalDescription.textContent =
-                        project.description;
-
-                }
-
-
-                /* =========================================
-                   TECHNOLOGIES
-                ========================================= */
-
-                if (modalTech) {
-
-                    modalTech.innerHTML = "";
-
-
-                    project.technologies.forEach(
-                        technology => {
-
-                            const span =
-                                document.createElement(
-                                    "span"
-                                );
-
-
-                            span.textContent =
-                                technology;
-
-
-                            modalTech.appendChild(
-                                span
-                            );
-
-                        }
-                    );
-
-                }
-
-
-                /* =========================================
-                   GITHUB
-                ========================================= */
-
-                if (modalGithub) {
-
-                    modalGithub.href =
-                        project.github;
-
-                }
-
-
-                /* =========================================
-                   LIVE DEMO
-                ========================================= */
-
-                if (modalLive) {
-
-                    modalLive.href =
-                        project.live;
-
-                }
-
-
-                /* =========================================
-                   OPEN MODAL
-                ========================================= */
-
-                if (projectModal) {
-
-                    projectModal.classList.add(
-                        "active"
-                    );
-
-                }
-
-
-                document.body.style.overflow =
-                    "hidden";
-
             }
-        );
 
+            if (modalNumber) modalNumber.textContent = project.number;
+            if (modalTitle) modalTitle.textContent = project.title;
+            if (modalDescription) modalDescription.textContent = project.description;
+
+            if (modalTech) {
+                modalTech.innerHTML = "";
+                project.technologies.forEach(tech => {
+                    const span = document.createElement("span");
+                    span.textContent = tech;
+                    modalTech.appendChild(span);
+                });
+            }
+
+            if (modalGithub) modalGithub.href = project.github;
+
+            /* ============ SET LIVE PREVIEW LINK ============ */
+            if (modalImageLiveBtn) {
+                if (project.live && project.live.trim() !== "" && project.live !== "#") {
+                    modalImageLiveBtn.href = project.live;
+                    modalImageLiveBtn.style.display = "inline-flex"; // Show button
+                } else {
+                    modalImageLiveBtn.href = "#";
+                    modalImageLiveBtn.style.display = "none"; // Hide if no link
+                }
+            }
+
+            if (projectModal) projectModal.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+        });
     });
 
 
-    /* =====================================================
-       17. CLOSE PROJECT MODAL
-    ===================================================== */
+    /* ============ Feedback button inside project modal ============ */
+
+    const modalFeedbackBtn = document.getElementById("modalFeedback");
+
+    if (modalFeedbackBtn) {
+
+        modalFeedbackBtn.addEventListener("click", function () {
+
+            /* Close project modal first */
+
+            if (projectModal) projectModal.classList.remove("active");
+
+            removeYouTubeIframe();
+
+            if (modalVideo) {
+                modalVideo.pause();
+                modalVideo.removeAttribute("src");
+                modalVideo.load();
+                modalVideo.style.display = "none";
+            }
+
+            /* Open feedback modal with current project title */
+
+            openFeedbackModal(currentProjectTitle);
+        });
+    }
+
 
     function closeProjectModal() {
 
-        if (projectModal) {
+        if (projectModal) projectModal.classList.remove("active");
 
-            projectModal.classList.remove(
-                "active"
-            );
-
-        }
-
-
-        document.body.style.overflow =
-            "";
-
-
-        /* Stop YouTube */
+        document.body.style.overflow = "";
 
         removeYouTubeIframe();
 
-
-        /* Stop local video */
-
         if (modalVideo) {
-
             modalVideo.pause();
-
             modalVideo.currentTime = 0;
-
-            modalVideo.removeAttribute(
-                "src"
-            );
-
+            modalVideo.removeAttribute("src");
             modalVideo.load();
-
-            modalVideo.style.display =
-                "none";
-
+            modalVideo.style.display = "none";
         }
 
-
-        /* Hide image */
-
-        if (modalImage) {
-
-            modalImage.style.display =
-                "none";
-
-        }
-
+        if (modalImage) modalImage.style.display = "none";
     }
 
 
-    if (modalClose) {
+    if (modalClose) modalClose.addEventListener("click", closeProjectModal);
+    if (modalOverlay) modalOverlay.addEventListener("click", closeProjectModal);
 
-        modalClose.addEventListener(
-            "click",
-            closeProjectModal
-        );
-
-    }
-
-
-    if (modalOverlay) {
-
-        modalOverlay.addEventListener(
-            "click",
-            closeProjectModal
-        );
-
-    }
-
-
-    /* =====================================================
-       18. ESC KEY
-    ===================================================== */
-
-    document.addEventListener(
-        "keydown",
-        function (event) {
-
-            if (
-                event.key === "Escape" &&
-                projectModal &&
-                projectModal.classList.contains(
-                    "active"
-                )
-            ) {
-
-                closeProjectModal();
-
-            }
-
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && projectModal &&
+            projectModal.classList.contains("active")) {
+            closeProjectModal();
         }
-    );
+    });
 
 
-    /* =====================================================
-       19. CONTACT FORM VALIDATION
-    ===================================================== */
+    /* ================= CONTACT FORM ================= */
 
-    const contactForm =
-        document.getElementById(
-            "contactForm"
-        );
-
+    const contactForm = document.getElementById("contactForm");
 
     if (contactForm) {
 
-        contactForm.addEventListener(
-            "submit",
-            function (event) {
+        contactForm.addEventListener("submit", function (event) {
 
-                event.preventDefault();
+            event.preventDefault();
 
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const subject = document.getElementById("subject").value.trim();
+            const message = document.getElementById("message").value.trim();
 
-                const name =
-                    document.getElementById(
-                        "name"
-                    ).value.trim();
-
-
-                const email =
-                    document.getElementById(
-                        "email"
-                    ).value.trim();
-
-
-                const subject =
-                    document.getElementById(
-                        "subject"
-                    ).value.trim();
-
-
-                const message =
-                    document.getElementById(
-                        "message"
-                    ).value.trim();
-
-
-                if (
-                    name === "" ||
-                    email === "" ||
-                    subject === "" ||
-                    message === ""
-                ) {
-
-                    showFormMessage(
-                        "Please fill in all fields.",
-                        "error"
-                    );
-
-                    return;
-
-                }
-
-
-                const emailPattern =
-                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-
-                if (
-                    !emailPattern.test(email)
-                ) {
-
-                    showFormMessage(
-                        "Please enter a valid email address.",
-                        "error"
-                    );
-
-                    return;
-
-                }
-
-
-                showFormMessage(
-                    "Message validated successfully! We will connect this form to the backend next.",
-                    "success"
-                );
-
-
-                contactForm.reset();
-
+            if (!name || !email || !subject || !message) {
+                showFormMessage("Please fill in all fields.", "error");
+                return;
             }
-        );
 
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(email)) {
+                showFormMessage("Please enter a valid email address.", "error");
+                return;
+            }
+
+            showFormMessage(
+                "Message validated successfully! We will connect this form to the backend next.",
+                "success"
+            );
+
+            contactForm.reset();
+        });
     }
 
 
-    /* =====================================================
-       20. FORM MESSAGE
-    ===================================================== */
+    function showFormMessage(message, type) {
 
-    function showFormMessage(
-        message,
-        type
-    ) {
+        const oldMessage = document.querySelector(".form-message");
+        if (oldMessage) oldMessage.remove();
 
-        const oldMessage =
-            document.querySelector(
-                ".form-message"
-            );
-
-
-        if (oldMessage) {
-            oldMessage.remove();
-        }
-
-
-        const messageBox =
-            document.createElement(
-                "div"
-            );
-
-
-        messageBox.className =
-            "form-message";
-
-
-        messageBox.textContent =
-            message;
-
-
-        messageBox.style.marginTop =
-            "15px";
-
-
-        messageBox.style.padding =
-            "12px 15px";
-
-
-        messageBox.style.borderRadius =
-            "7px";
-
-
-        messageBox.style.fontSize =
-            "12px";
-
-
-        messageBox.style.fontFamily =
-            '"JetBrains Mono", monospace';
-
+        const messageBox = document.createElement("div");
+        messageBox.className = "form-message";
+        messageBox.textContent = message;
+        messageBox.style.marginTop = "15px";
+        messageBox.style.padding = "12px 15px";
+        messageBox.style.borderRadius = "7px";
+        messageBox.style.fontSize = "12px";
+        messageBox.style.fontFamily = '"JetBrains Mono", monospace';
 
         if (type === "success") {
-
-            messageBox.style.color =
-                "#86efac";
-
-
-            messageBox.style.background =
-                "rgba(34, 197, 94, 0.08)";
-
-
-            messageBox.style.border =
-                "1px solid rgba(34, 197, 94, 0.2)";
-
+            messageBox.style.color = "#86efac";
+            messageBox.style.background = "rgba(34, 197, 94, 0.08)";
+            messageBox.style.border = "1px solid rgba(34, 197, 94, 0.2)";
         } else {
-
-            messageBox.style.color =
-                "#fca5a5";
-
-
-            messageBox.style.background =
-                "rgba(239, 68, 68, 0.08)";
-
-
-            messageBox.style.border =
-                "1px solid rgba(239, 68, 68, 0.2)";
-
+            messageBox.style.color = "#fca5a5";
+            messageBox.style.background = "rgba(239, 68, 68, 0.08)";
+            messageBox.style.border = "1px solid rgba(239, 68, 68, 0.2)";
         }
 
-
-        contactForm.appendChild(
-            messageBox
-        );
-
+        contactForm.appendChild(messageBox);
 
         setTimeout(() => {
-
-            if (messageBox) {
-                messageBox.remove();
-            }
-
+            if (messageBox) messageBox.remove();
         }, 5000);
-
     }
 
 
-    /* =====================================================
-       21. BACK TO TOP
-    ===================================================== */
+    /* ================= BACK TO TOP ================= */
 
-    const backToTop =
-        document.getElementById(
-            "backToTop"
-        );
-
+    const backToTop = document.getElementById("backToTop");
 
     function handleBackToTop() {
-
-        if (!backToTop) {
-            return;
-        }
-
-
+        if (!backToTop) return;
         if (window.scrollY > 500) {
-
-            backToTop.classList.add(
-                "show"
-            );
-
+            backToTop.classList.add("show");
         } else {
-
-            backToTop.classList.remove(
-                "show"
-            );
-
+            backToTop.classList.remove("show");
         }
-
     }
 
-
-    window.addEventListener(
-        "scroll",
-        handleBackToTop
-    );
-
+    window.addEventListener("scroll", handleBackToTop);
 
     if (backToTop) {
-
-        backToTop.addEventListener(
-            "click",
-            function () {
-
-                window.scrollTo({
-
-                    top: 0,
-
-                    behavior: "smooth"
-
-                });
-
-            }
-        );
-
+        backToTop.addEventListener("click", function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
     }
 
 
-    /* =====================================================
-       22. REVEAL ANIMATION
-    ===================================================== */
+    /* ================= REVEAL ANIMATION ================= */
 
-    const revealElements =
-        document.querySelectorAll(
-            ".project-card-wrapper, .service-card, .skill-category, .highlight-item, .terminal-window"
-        );
-
+    const revealElements = document.querySelectorAll(
+        ".project-card-wrapper, .service-card, .skill-category, .highlight-item, .terminal-window"
+    );
 
     revealElements.forEach(element => {
-
-        element.style.opacity =
-            "0";
-
-
-        element.style.transform =
-            "translateY(25px)";
-
-
-        element.style.transition =
-            "opacity 0.7s ease, transform 0.7s ease";
-
+        element.style.opacity = "0";
+        element.style.transform = "translateY(25px)";
+        element.style.transition = "opacity 0.7s ease, transform 0.7s ease";
     });
-
 
     function revealOnScroll() {
 
         revealElements.forEach(element => {
 
-            const elementTop =
-                element.getBoundingClientRect()
-                    .top;
+            const elementTop = element.getBoundingClientRect().top;
+            const screenPosition = window.innerHeight - 80;
 
-
-            const screenPosition =
-                window.innerHeight - 80;
-
-
-            if (
-                elementTop < screenPosition
-            ) {
-
-                element.style.opacity =
-                    "1";
-
-
-                element.style.transform =
-                    "translateY(0)";
-
+            if (elementTop < screenPosition) {
+                element.style.opacity = "1";
+                element.style.transform = "translateY(0)";
             }
-
         });
-
     }
 
-
-    window.addEventListener(
-        "scroll",
-        revealOnScroll
-    );
-
-
+    window.addEventListener("scroll", revealOnScroll);
     revealOnScroll();
 
 
-    /* =====================================================
-       23. MOUSE GLOW EFFECT
-    ===================================================== */
+    /* ================= MOUSE GLOW ================= */
 
-    const mouseGlow =
-        document.createElement(
-            "div"
-        );
-
-
-    mouseGlow.className =
-        "mouse-glow";
-
-
-    mouseGlow.style.position =
-        "fixed";
-
-
-    mouseGlow.style.width =
-        "180px";
-
-
-    mouseGlow.style.height =
-        "180px";
-
-
-    mouseGlow.style.borderRadius =
-        "50%";
-
-
-    mouseGlow.style.pointerEvents =
-        "none";
-
-
-    mouseGlow.style.zIndex =
-        "999";
-
-
+    const mouseGlow = document.createElement("div");
+    mouseGlow.className = "mouse-glow";
+    mouseGlow.style.position = "fixed";
+    mouseGlow.style.width = "180px";
+    mouseGlow.style.height = "180px";
+    mouseGlow.style.borderRadius = "50%";
+    mouseGlow.style.pointerEvents = "none";
+    mouseGlow.style.zIndex = "999";
     mouseGlow.style.background =
         "radial-gradient(circle, rgba(59,130,246,0.08), transparent 70%)";
-
-
-    mouseGlow.style.transform =
-        "translate(-50%, -50%)";
-
-
-    mouseGlow.style.left =
-        "-200px";
-
-
-    mouseGlow.style.top =
-        "-200px";
-
-
+    mouseGlow.style.transform = "translate(-50%, -50%)";
+    mouseGlow.style.left = "-200px";
+    mouseGlow.style.top = "-200px";
     mouseGlow.style.transition =
         "left 0.12s ease-out, top 0.12s ease-out";
 
+    document.body.appendChild(mouseGlow);
 
-    document.body.appendChild(
-        mouseGlow
-    );
-
-
-    document.addEventListener(
-        "mousemove",
-        function (event) {
-
-            mouseGlow.style.left =
-                event.clientX + "px";
-
-
-            mouseGlow.style.top =
-                event.clientY + "px";
-
-        }
-    );
-
-
-    /* =====================================================
-       24. PROJECT CARD TILT EFFECT
-    ===================================================== */
-
-    const projectCardsForTilt =
-        document.querySelectorAll(
-            ".project-card"
-        );
-
-
-    projectCardsForTilt.forEach(card => {
-
-        card.addEventListener(
-            "mousemove",
-            function (event) {
-
-                if (window.innerWidth < 992) {
-                    return;
-                }
-
-
-                const rect =
-                    card.getBoundingClientRect();
-
-
-                const x =
-                    event.clientX -
-                    rect.left;
-
-
-                const y =
-                    event.clientY -
-                    rect.top;
-
-
-                const centerX =
-                    rect.width / 2;
-
-
-                const centerY =
-                    rect.height / 2;
-
-
-                const rotateX =
-                    ((y - centerY) /
-                        centerY) * -2;
-
-
-                const rotateY =
-                    ((x - centerX) /
-                        centerX) * 2;
-
-
-                card.style.transform =
-                    `translateY(-8px)
-                     perspective(800px)
-                     rotateX(${rotateX}deg)
-                     rotateY(${rotateY}deg)`;
-
-            }
-        );
-
-
-        card.addEventListener(
-            "mouseleave",
-            function () {
-
-                card.style.transform =
-                    "";
-
-            }
-        );
-
+    document.addEventListener("mousemove", function (event) {
+        mouseGlow.style.left = event.clientX + "px";
+        mouseGlow.style.top = event.clientY + "px";
     });
 
 
-    /* =====================================================
-       25. CURRENT YEAR
-    ===================================================== */
+    /* ================= PROJECT CARD TILT ================= */
 
-    const currentYear =
-        new Date().getFullYear();
+    const projectCardsForTilt = document.querySelectorAll(".project-card");
+
+    projectCardsForTilt.forEach(card => {
+
+        card.addEventListener("mousemove", function (event) {
+
+            if (window.innerWidth < 992) return;
+
+            const rect = card.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = ((y - centerY) / centerY) * -2;
+            const rotateY = ((x - centerX) / centerX) * 2;
+
+            card.style.transform =
+                `translateY(-8px) perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        card.addEventListener("mouseleave", function () {
+            card.style.transform = "";
+        });
+    });
 
 
-    const footerYear =
-        document.querySelector(
-            ".footer-bottom span"
-        );
+    /* ================= HERO BACKGROUND BALLS ================= */
+
+    const techPit = document.getElementById("techPit");
+    const heroSection = document.querySelector(".hero-section");
+
+    if (techPit && heroSection) {
+
+        const techIcons = [
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", alt: "HTML5" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", alt: "CSS3" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", alt: "JavaScript" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", alt: "TypeScript" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg", alt: "Bootstrap" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg", alt: "jQuery" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg", alt: "Tailwind" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", alt: "React" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg", alt: "Vue" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg", alt: "PHP" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg", alt: "Laravel" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", alt: "MySQL" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", alt: "Node.js" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", alt: "Python" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg", alt: "Redis" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/composer/composer-original.svg", alt: "Composer" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg", alt: "NPM" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", alt: "Git" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", alt: "GitHub", invert: true },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg", alt: "VS Code" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg", alt: "Figma" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg", alt: "SSMS" },
+            { url: "https://cdn.simpleicons.org/adobecreativecloud/DA1F26", alt: "Adobe CC" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", alt: "HTML5" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", alt: "CSS3" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", alt: "JavaScript" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg", alt: "PHP" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg", alt: "Laravel" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", alt: "MySQL" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg", alt: "Bootstrap" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", alt: "Git" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", alt: "GitHub", invert: true },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg", alt: "VS Code" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg", alt: "jQuery" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", alt: "Node.js" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg", alt: "Tailwind" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg", alt: "Figma" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", alt: "Python" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg", alt: "Redis" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg", alt: "NPM" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/composer/composer-original.svg", alt: "Composer" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", alt: "HTML5" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", alt: "CSS3" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg", alt: "Laravel" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg", alt: "PHP" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", alt: "JavaScript" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", alt: "MySQL" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", alt: "Git" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", alt: "GitHub", invert: true },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg", alt: "Bootstrap" }
+        ];
+
+        const balls = [];
+
+        let pitWidth = 0;
+        let pitHeight = 0;
+
+        const mouse = { x: -9999, y: -9999 };
+
+        const BALL_SIZE = 60;
 
 
-    if (footerYear) {
+        function updatePitSize() {
 
-        footerYear.textContent =
-            `© ${currentYear} Inshal Akber. All rights reserved.`;
+            const rect = heroSection.getBoundingClientRect();
 
+            pitWidth = rect.width;
+            pitHeight = rect.height;
+
+            if (!pitHeight || pitHeight < 200) pitHeight = window.innerHeight;
+            if (!pitWidth || pitWidth < 200) pitWidth = window.innerWidth;
+        }
+
+
+        function createBall(icon, index, total) {
+
+            const ball = document.createElement("div");
+            ball.className = "tech-ball";
+
+            if (icon.invert) ball.classList.add("github");
+
+            ball.innerHTML =
+                `<img src="${icon.url}" alt="${icon.alt}" onerror="this.parentElement.style.display='none'">`;
+
+            techPit.appendChild(ball);
+
+            const cols = Math.ceil(Math.sqrt(total * (pitWidth / Math.max(pitHeight, 1))));
+            const rows = Math.ceil(total / cols);
+
+            const col = index % cols;
+            const row = Math.floor(index / cols);
+
+            const cellW = pitWidth / cols;
+            const cellH = pitHeight / rows;
+
+            const x = (col * cellW) + (Math.random() * Math.max(1, cellW - BALL_SIZE));
+            const y = (row * cellH) + (Math.random() * Math.max(1, cellH - BALL_SIZE));
+
+            balls.push({
+                element: ball,
+                size: BALL_SIZE,
+                radius: BALL_SIZE / 2,
+                x: Math.max(0, Math.min(x, Math.max(0, pitWidth - BALL_SIZE))),
+                y: Math.max(0, Math.min(y, Math.max(0, pitHeight - BALL_SIZE))),
+                vx: (Math.random() - 0.5) * 2,
+                vy: (Math.random() - 0.5) * 2
+            });
+        }
+
+
+        function initBalls() {
+            updatePitSize();
+            techIcons.forEach((icon, index) => createBall(icon, index, techIcons.length));
+            animateBalls();
+        }
+
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                initBalls();
+            });
+        });
+
+
+        document.addEventListener("mousemove", function (event) {
+            const rect = techPit.getBoundingClientRect();
+            mouse.x = event.clientX - rect.left;
+            mouse.y = event.clientY - rect.top;
+        });
+
+        document.addEventListener("mouseleave", function () {
+            mouse.x = -9999;
+            mouse.y = -9999;
+        });
+
+
+        window.addEventListener("resize", function () {
+            updatePitSize();
+        });
+
+
+        function animateBalls() {
+
+            const W = pitWidth;
+            const H = pitHeight;
+
+            balls.forEach((b, i) => {
+
+                const dxMouse = (b.x + b.radius) - mouse.x;
+                const dyMouse = (b.y + b.radius) - mouse.y;
+                const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+
+                if (distMouse < 130 && distMouse > 0) {
+                    const force = (130 - distMouse) / 130;
+                    b.vx += (dxMouse / distMouse) * force * 2.5;
+                    b.vy += (dyMouse / distMouse) * force * 2.5;
+                }
+
+                b.x += b.vx;
+                b.y += b.vy;
+
+                b.vx *= 0.98;
+                b.vy *= 0.98;
+
+                const speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+
+                if (speed < 0.3) {
+                    b.vx += (Math.random() - 0.5) * 0.5;
+                    b.vy += (Math.random() - 0.5) * 0.5;
+                }
+
+                if (b.x <= 0) { b.x = 0; b.vx = Math.abs(b.vx) * 0.9; }
+                if (b.x + b.size >= W) { b.x = W - b.size; b.vx = -Math.abs(b.vx) * 0.9; }
+                if (b.y <= 0) { b.y = 0; b.vy = Math.abs(b.vy) * 0.9; }
+                if (b.y + b.size >= H) { b.y = H - b.size; b.vy = -Math.abs(b.vy) * 0.9; }
+
+                for (let j = i + 1; j < balls.length; j++) {
+
+                    const other = balls[j];
+                    const dx = (b.x + b.radius) - (other.x + other.radius);
+                    const dy = (b.y + b.radius) - (other.y + other.radius);
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const minDist = b.radius + other.radius;
+
+                    if (dist < minDist && dist > 0) {
+
+                        const angle = Math.atan2(dy, dx);
+                        const overlap = (minDist - dist) / 2;
+
+                        b.x += Math.cos(angle) * overlap;
+                        b.y += Math.sin(angle) * overlap;
+                        other.x -= Math.cos(angle) * overlap;
+                        other.y -= Math.sin(angle) * overlap;
+
+                        const nx = dx / dist;
+                        const ny = dy / dist;
+                        const dvx = b.vx - other.vx;
+                        const dvy = b.vy - other.vy;
+                        const dotProduct = dvx * nx + dvy * ny;
+
+                        if (dotProduct > 0) {
+                            const impulse = dotProduct * 0.9;
+                            b.vx -= impulse * nx;
+                            b.vy -= impulse * ny;
+                            other.vx += impulse * nx;
+                            other.vy += impulse * ny;
+                        }
+                    }
+                }
+
+                b.element.style.transform = `translate(${b.x}px, ${b.y}px)`;
+            });
+
+            requestAnimationFrame(animateBalls);
+        }
     }
 
+
+    /* ================= CURRENT YEAR ================= */
+
+    const currentYear = new Date().getFullYear();
+    const footerYear = document.querySelector(".footer-bottom span");
+
+    if (footerYear) {
+        footerYear.textContent =
+            `© ${currentYear} Inshal Akber. All rights reserved.`;
+    }
 
 });
