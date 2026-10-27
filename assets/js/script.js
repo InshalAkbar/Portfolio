@@ -292,8 +292,6 @@ document.addEventListener("DOMContentLoaded", function () {
     let selectedRating = 0;
 
 
-    /* ============ Open Feedback Modal ============ */
-
     function openFeedbackModal(projectTitle) {
 
         if (!feedbackModal) return;
@@ -320,8 +318,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* ============ Close Feedback Modal ============ */
-
     function closeFeedbackModal() {
 
         if (!feedbackModal) return;
@@ -331,24 +327,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* ============ Attach to all Feedback buttons (bottom text-btns) ============ */
-
     const feedbackButtons = document.querySelectorAll("[data-feedback]");
 
     feedbackButtons.forEach(btn => {
-
         btn.addEventListener("click", function (e) {
-
             e.preventDefault();
-
             const projectTitle = this.getAttribute("data-project-title") || "";
-
             openFeedbackModal(projectTitle);
         });
     });
 
-
-    /* ============ Close events ============ */
 
     if (feedbackModalClose) {
         feedbackModalClose.addEventListener("click", closeFeedbackModal);
@@ -365,8 +353,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* ============ Star Rating ============ */
-
     const ratingLabels = {
         1: "Poor",
         2: "Fair",
@@ -376,11 +362,8 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     function updateStars(rating) {
-
         ratingStars.forEach(star => {
-
             const starRating = Number(star.getAttribute("data-rating"));
-
             if (starRating <= rating) {
                 star.classList.add("active");
             } else {
@@ -391,11 +374,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     ratingStars.forEach(star => {
-
         star.addEventListener("mouseenter", function () {
-
             const hoverRating = Number(this.getAttribute("data-rating"));
-
             ratingStars.forEach(s => {
                 const sr = Number(s.getAttribute("data-rating"));
                 if (sr <= hoverRating) {
@@ -406,13 +386,9 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         });
 
-
         star.addEventListener("click", function () {
-
             selectedRating = Number(this.getAttribute("data-rating"));
-
             updateStars(selectedRating);
-
             if (ratingLabel) {
                 ratingLabel.textContent = ratingLabels[selectedRating];
                 ratingLabel.classList.add("active");
@@ -430,14 +406,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* ============ Feedback Form Submit ============ */
-
     if (feedbackForm) {
-
         feedbackForm.addEventListener("submit", function (e) {
-
             e.preventDefault();
-
             const name = document.getElementById("feedbackName").value.trim();
             const email = document.getElementById("feedbackEmail").value.trim();
             const message = document.getElementById("feedbackMessage").value.trim();
@@ -462,7 +433,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             setTimeout(() => {
                 closeFeedbackModal();
-            }, 2500);
+            }, 3500);
         });
     }
 
@@ -482,10 +453,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const modalGithub = document.getElementById("modalGithub");
     const modalImageLiveBtn = document.getElementById("modalImageLiveBtn");
 
-    /* Current project being shown in the modal */
     let currentProjectTitle = "";
     let currentProjectId = "";
-
     let modalYouTubeIframe = null;
 
 
@@ -496,11 +465,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     function getYouTubeEmbedUrl(url) {
-
         if (!url) return "";
-
         let videoId = "";
-
         if (url.includes("youtu.be/")) {
             videoId = url.split("youtu.be/")[1].split("?")[0].split("&")[0];
         } else if (url.includes("watch?v=")) {
@@ -508,38 +474,30 @@ document.addEventListener("DOMContentLoaded", function () {
         } else if (url.includes("/embed/")) {
             videoId = url.split("/embed/")[1].split("?")[0].split("&")[0];
         }
-
         if (!videoId) return "";
-
         return `https://www.youtube.com/embed/${videoId}?rel=0`;
     }
 
 
     function createYouTubeIframe(videoUrl) {
-
         if (!modalImageContainer) return;
-
         if (modalYouTubeIframe) {
             modalYouTubeIframe.remove();
             modalYouTubeIframe = null;
         }
-
         const embedUrl = getYouTubeEmbedUrl(videoUrl);
         if (!embedUrl) return;
-
         modalYouTubeIframe = document.createElement("iframe");
         modalYouTubeIframe.src = embedUrl;
         modalYouTubeIframe.title = "YouTube video player";
         modalYouTubeIframe.setAttribute("frameborder", "0");
-        modalYouTubeIframe.setAttribute("allow",
-            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        modalYouTubeIframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
         modalYouTubeIframe.setAttribute("allowfullscreen", "");
         modalYouTubeIframe.style.width = "100%";
         modalYouTubeIframe.style.height = "100%";
         modalYouTubeIframe.style.border = "0";
         modalYouTubeIframe.style.display = "block";
         modalYouTubeIframe.style.background = "#000";
-
         modalImageContainer.appendChild(modalYouTubeIframe);
     }
 
@@ -556,15 +514,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const projectButtons = document.querySelectorAll("[data-project]");
 
     projectButtons.forEach(button => {
-
         button.addEventListener("click", function () {
-
             const projectId = this.getAttribute("data-project");
             const project = window.projects && window.projects[projectId];
-
             if (!project) return;
-
-            /* Save current project details for feedback */
 
             currentProjectTitle = project.title;
             currentProjectId = projectId;
@@ -582,7 +535,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
             if (project.isVideo && project.video) {
-
                 if (isYouTubeVideo(project.video)) {
                     createYouTubeIframe(project.video);
                 } else if (modalVideo) {
@@ -593,9 +545,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     modalVideo.load();
                     modalVideo.play().catch(() => {});
                 }
-
             } else {
-
                 if (modalImage) {
                     modalImage.style.display = "block";
                     modalImage.src = project.image;
@@ -618,60 +568,51 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (modalGithub) modalGithub.href = project.github;
 
-            /* ============ SET LIVE PREVIEW LINK ============ */
+            /* ============ SET LIVE PREVIEW LINK & TEXT ============ */
             if (modalImageLiveBtn) {
                 if (project.live && project.live.trim() !== "" && project.live !== "#") {
                     modalImageLiveBtn.href = project.live;
-                    modalImageLiveBtn.style.display = "inline-flex"; // Show button
+                    modalImageLiveBtn.style.display = "inline-flex"; 
+                    
+                    // Check if it's a Laravel/PHP/Backend project
+                    if (project.category.includes("backend") || project.category.includes("laravel") || project.category.includes("database") || project.category.includes("fullstack")) {
+                        modalImageLiveBtn.innerHTML = '<i class="bi bi-box-arrow-up-right"></i> Live Frontend Demo';
+                    } else {
+                        modalImageLiveBtn.innerHTML = '<i class="bi bi-box-arrow-up-right"></i> Live Demo';
+                    }
                 } else {
                     modalImageLiveBtn.href = "#";
-                    modalImageLiveBtn.style.display = "none"; // Hide if no link
+                    modalImageLiveBtn.style.display = "none"; 
                 }
             }
 
             if (projectModal) projectModal.classList.add("active");
-
             document.body.style.overflow = "hidden";
         });
     });
 
 
-    /* ============ Feedback button inside project modal ============ */
-
     const modalFeedbackBtn = document.getElementById("modalFeedback");
 
     if (modalFeedbackBtn) {
-
         modalFeedbackBtn.addEventListener("click", function () {
-
-            /* Close project modal first */
-
             if (projectModal) projectModal.classList.remove("active");
-
             removeYouTubeIframe();
-
             if (modalVideo) {
                 modalVideo.pause();
                 modalVideo.removeAttribute("src");
                 modalVideo.load();
                 modalVideo.style.display = "none";
             }
-
-            /* Open feedback modal with current project title */
-
             openFeedbackModal(currentProjectTitle);
         });
     }
 
 
     function closeProjectModal() {
-
         if (projectModal) projectModal.classList.remove("active");
-
         document.body.style.overflow = "";
-
         removeYouTubeIframe();
-
         if (modalVideo) {
             modalVideo.pause();
             modalVideo.currentTime = 0;
@@ -679,7 +620,6 @@ document.addEventListener("DOMContentLoaded", function () {
             modalVideo.load();
             modalVideo.style.display = "none";
         }
-
         if (modalImage) modalImage.style.display = "none";
     }
 
@@ -688,8 +628,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (modalOverlay) modalOverlay.addEventListener("click", closeProjectModal);
 
     document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && projectModal &&
-            projectModal.classList.contains("active")) {
+        if (event.key === "Escape" && projectModal && projectModal.classList.contains("active")) {
             closeProjectModal();
         }
     });
@@ -700,11 +639,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const contactForm = document.getElementById("contactForm");
 
     if (contactForm) {
-
         contactForm.addEventListener("submit", function (event) {
-
             event.preventDefault();
-
             const name = document.getElementById("name").value.trim();
             const email = document.getElementById("email").value.trim();
             const subject = document.getElementById("subject").value.trim();
@@ -716,24 +652,18 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
             if (!emailPattern.test(email)) {
                 showFormMessage("Please enter a valid email address.", "error");
                 return;
             }
 
-            showFormMessage(
-                "Message validated successfully! We will connect this form to the backend next.",
-                "success"
-            );
-
+            showFormMessage("Message validated successfully! We will connect this form to the backend next.", "success");
             contactForm.reset();
         });
     }
 
 
     function showFormMessage(message, type) {
-
         const oldMessage = document.querySelector(".form-message");
         if (oldMessage) oldMessage.remove();
 
@@ -757,7 +687,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         contactForm.appendChild(messageBox);
-
         setTimeout(() => {
             if (messageBox) messageBox.remove();
         }, 5000);
@@ -799,12 +728,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     function revealOnScroll() {
-
         revealElements.forEach(element => {
-
             const elementTop = element.getBoundingClientRect().top;
             const screenPosition = window.innerHeight - 80;
-
             if (elementTop < screenPosition) {
                 element.style.opacity = "1";
                 element.style.transform = "translateY(0)";
@@ -826,13 +752,11 @@ document.addEventListener("DOMContentLoaded", function () {
     mouseGlow.style.borderRadius = "50%";
     mouseGlow.style.pointerEvents = "none";
     mouseGlow.style.zIndex = "999";
-    mouseGlow.style.background =
-        "radial-gradient(circle, rgba(59,130,246,0.08), transparent 70%)";
+    mouseGlow.style.background = "radial-gradient(circle, rgba(59,130,246,0.08), transparent 70%)";
     mouseGlow.style.transform = "translate(-50%, -50%)";
     mouseGlow.style.left = "-200px";
     mouseGlow.style.top = "-200px";
-    mouseGlow.style.transition =
-        "left 0.12s ease-out, top 0.12s ease-out";
+    mouseGlow.style.transition = "left 0.12s ease-out, top 0.12s ease-out";
 
     document.body.appendChild(mouseGlow);
 
@@ -847,22 +771,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const projectCardsForTilt = document.querySelectorAll(".project-card");
 
     projectCardsForTilt.forEach(card => {
-
         card.addEventListener("mousemove", function (event) {
-
             if (window.innerWidth < 992) return;
-
             const rect = card.getBoundingClientRect();
             const x = event.clientX - rect.left;
             const y = event.clientY - rect.top;
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
-
             const rotateX = ((y - centerY) / centerY) * -2;
             const rotateY = ((x - centerX) / centerX) * 2;
-
-            card.style.transform =
-                `translateY(-8px) perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            card.style.transform = `translateY(-8px) perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
         });
 
         card.addEventListener("mouseleave", function () {
@@ -932,37 +850,24 @@ document.addEventListener("DOMContentLoaded", function () {
         ];
 
         const balls = [];
-
         let pitWidth = 0;
         let pitHeight = 0;
-
         const mouse = { x: -9999, y: -9999 };
-
         const BALL_SIZE = 60;
 
-
         function updatePitSize() {
-
             const rect = heroSection.getBoundingClientRect();
-
             pitWidth = rect.width;
             pitHeight = rect.height;
-
             if (!pitHeight || pitHeight < 200) pitHeight = window.innerHeight;
             if (!pitWidth || pitWidth < 200) pitWidth = window.innerWidth;
         }
 
-
         function createBall(icon, index, total) {
-
             const ball = document.createElement("div");
             ball.className = "tech-ball";
-
             if (icon.invert) ball.classList.add("github");
-
-            ball.innerHTML =
-                `<img src="${icon.url}" alt="${icon.alt}" onerror="this.parentElement.style.display='none'">`;
-
+            ball.innerHTML = `<img src="${icon.url}" alt="${icon.alt}" onerror="this.parentElement.style.display='none'">`;
             techPit.appendChild(ball);
 
             const cols = Math.ceil(Math.sqrt(total * (pitWidth / Math.max(pitHeight, 1))));
@@ -988,20 +893,17 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
-
         function initBalls() {
             updatePitSize();
             techIcons.forEach((icon, index) => createBall(icon, index, techIcons.length));
             animateBalls();
         }
 
-
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
                 initBalls();
             });
         });
-
 
         document.addEventListener("mousemove", function (event) {
             const rect = techPit.getBoundingClientRect();
@@ -1014,19 +916,15 @@ document.addEventListener("DOMContentLoaded", function () {
             mouse.y = -9999;
         });
 
-
         window.addEventListener("resize", function () {
             updatePitSize();
         });
 
-
         function animateBalls() {
-
             const W = pitWidth;
             const H = pitHeight;
 
             balls.forEach((b, i) => {
-
                 const dxMouse = (b.x + b.radius) - mouse.x;
                 const dyMouse = (b.y + b.radius) - mouse.y;
                 const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
@@ -1044,7 +942,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 b.vy *= 0.98;
 
                 const speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-
                 if (speed < 0.3) {
                     b.vx += (Math.random() - 0.5) * 0.5;
                     b.vy += (Math.random() - 0.5) * 0.5;
@@ -1056,7 +953,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (b.y + b.size >= H) { b.y = H - b.size; b.vy = -Math.abs(b.vy) * 0.9; }
 
                 for (let j = i + 1; j < balls.length; j++) {
-
                     const other = balls[j];
                     const dx = (b.x + b.radius) - (other.x + other.radius);
                     const dy = (b.y + b.radius) - (other.y + other.radius);
@@ -1064,7 +960,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     const minDist = b.radius + other.radius;
 
                     if (dist < minDist && dist > 0) {
-
                         const angle = Math.atan2(dy, dx);
                         const overlap = (minDist - dist) / 2;
 
@@ -1103,8 +998,90 @@ document.addEventListener("DOMContentLoaded", function () {
     const footerYear = document.querySelector(".footer-bottom span");
 
     if (footerYear) {
-        footerYear.textContent =
-            `© ${currentYear} Inshal Akber. All rights reserved.`;
+        footerYear.textContent = `© ${currentYear} Inshal Akber. All rights reserved.`;
+    }
+
+
+    /* =========================================================
+       NEW SERVICES 3D CAROUSEL LOGIC
+       ========================================================= */
+    
+    const svcCards = document.querySelectorAll('.services-carousel-track .svc-card');
+    const totalCards = svcCards.length;
+    let activeIndex = 0;
+    
+    let accumulatedDelta = 0;
+    let scrollTimeout;
+
+    function updateCarousel(index) {
+        activeIndex = index;
+        
+        svcCards.forEach((card, i) => {
+            let dist = (i - activeIndex + totalCards) % totalCards;
+
+            card.classList.remove('active');
+            
+            if (dist === 0) {
+                card.style.transform = `translateX(0) scale(1) rotateY(0deg)`;
+                card.style.zIndex = 10;
+                card.style.opacity = 1;
+                card.classList.add('active');
+            } else if (dist === 1) {
+                card.style.transform = `translateX(65%) scale(0.85) rotateY(-25deg)`;
+                card.style.zIndex = 5;
+                card.style.opacity = 0.6;
+            } else if (dist === totalCards - 1) {
+                card.style.transform = `translateX(-65%) scale(0.85) rotateY(25deg)`;
+                card.style.zIndex = 5;
+                card.style.opacity = 0.6;
+            } else {
+                card.style.transform = `translateX(100%) scale(0.5)`;
+                card.style.zIndex = 1;
+                card.style.opacity = 0;
+            }
+        });
+    }
+
+    if (svcCards.length > 0) {
+        updateCarousel(0); 
+
+        svcCards.forEach((card, index) => {
+            card.addEventListener('click', function(e) {
+                if (activeIndex !== index) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    updateCarousel(index);
+                }
+            });
+        });
+
+        const carouselContainer = document.querySelector('.services-carousel-container');
+        
+        if (carouselContainer) {
+            carouselContainer.addEventListener('wheel', (e) => {
+                if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+                    e.preventDefault(); 
+                    
+                    accumulatedDelta += e.deltaX;
+                    const swipeThreshold = 80; 
+                    
+                    if (accumulatedDelta > swipeThreshold) {
+                        let nextIndex = (activeIndex + 1) % totalCards;
+                        updateCarousel(nextIndex);
+                        accumulatedDelta = 0;
+                    } else if (accumulatedDelta < -swipeThreshold) {
+                        let prevIndex = (activeIndex - 1 + totalCards) % totalCards;
+                        updateCarousel(prevIndex);
+                        accumulatedDelta = 0;
+                    }
+                    
+                    clearTimeout(scrollTimeout);
+                    scrollTimeout = setTimeout(() => {
+                        accumulatedDelta = 0;
+                    }, 200); 
+                }
+            }, { passive: false });
+        }
     }
 
 });
