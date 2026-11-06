@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | Inshal Akber</title>
+
+    <meta name="description" content="All projects by Inshal Akber — Frontend, Backend, Laravel and Full Stack web applications.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/projects-page.css">
+
+</head>
+
+<body class="projects-page">
+
+    <!-- PAGE LOADER -->
+    <div id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-logo">IA<span>.</span></div>
+            <div class="loader-line"></div>
+            <p>Loading Portfolio...</p>
+        </div>
+    </div>
+
+    <!-- FALLBACK LOADER HIDE -->
+    <script>
+        setTimeout(function () {
+            var loader = document.getElementById("pageLoader");
+            if (loader) {
+                loader.classList.add("hide");
+            }
+        }, 1500);
+    </script>
+
+    <!-- SCROLL PROGRESS -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html#home">
+                <span class="logo-bracket">&lt;</span>
+                <span>IA</span>
+                <span class="logo-bracket">/&gt;</span>
+            </a>
+
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                </ul>
+
+                <a href="assets/cv/Inshal-Akbar.pdf" class="btn btn-primary-custom cv-btn" download>
+                    <i class="bi bi-download"></i> Download CV
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+    <!-- ============ CINEMATIC 3D ORBIT (scroll driven) ============ -->
+    <section class="cine" id="cine" aria-label="Project showcase">
+        <div class="cine-sticky" id="cineSticky">
+            <div class="cine-bg" aria-hidden="true"></div>
+            <canvas class="cine-lines" id="cineLines" aria-hidden="true"></canvas>
+
+            <div class="cine-chapters" id="cineChapters">
+                <div class="cine-chapter"><span class="cine-label">MY WORK</span><h1>Selected <em>Projects.</em></h1><p><b data-project-count>10</b> builds · hit Surprise Me or drag the circle</p></div>
+                <div class="cine-chapter"><span class="cine-label">FRONTEND</span><h2>Pixel-perfect <em>interfaces.</em></h2><p>Responsive, fast and animated.</p></div>
+                <div class="cine-chapter"><span class="cine-label">BACKEND</span><h2>Laravel &amp; PHP <em>power.</em></h2><p>Auth, dashboards, APIs and databases.</p></div>
+                <div class="cine-chapter"><span class="cine-label">FULL STACK</span><h2>From database to <em>pixels.</em></h2><p>Complete systems, end to end.</p></div>
+                <div class="cine-chapter"><span class="cine-label">YOUR TURN</span><h2>Feeling <em>lucky?</em></h2><p>Hit Surprise Me and let the circle choose.</p></div>
+            </div>
+
+            <div class="orbit-stage" id="orbitStage">
+                <span class="orbit-aura" aria-hidden="true"></span>
+                <span class="orbit-floor" aria-hidden="true"></span>
+                <div class="orbit-ring" id="orbitRing"></div>
+                <span class="orbit-fade orbit-fade--l" aria-hidden="true"></span>
+                <span class="orbit-fade orbit-fade--r" aria-hidden="true"></span>
+            </div>
+
+            <div class="orbit-controls">
+                <button class="orbit-shuffle" id="orbitShuffle" type="button">
+                    <span class="orbit-shuffle__halo" aria-hidden="true"></span>
+                    <i class="bi bi-shuffle" aria-hidden="true"></i>
+                    <span>Surprise Me</span>
+                </button>
+                <p class="orbit-hint" id="orbitHint"><span data-project-count>10</span> projects in orbit · drag to spin</p>
+            </div>
+
+            <a href="#all-projects" class="cine-skip" id="cineSkip">Skip <i class="bi bi-arrow-down"></i></a>
+            <div class="cine-progress" aria-hidden="true"><i id="cineProgress"></i></div>
+        </div>
+    </section>
+
+    <!-- ============ ALL PROJECTS ============ -->
+    <section id="all-projects" class="section-padding projects-section all-projects">
+        <div class="container">
+            <div class="all-projects-head">
+                <a href="index.html" class="back-home"><i class="bi bi-arrow-left"></i> Back to Home</a>
+                <span class="section-label">ALL PROJECTS</span>
+                <h2>Everything I've <span class="accent-text">built.</span></h2>
+                <p class="all-projects-sub">Showing <b id="filterCount">10</b> of <span data-project-count>10</span> projects</p>
+            </div>
+
+            <div class="project-filters is-centered">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="frontend">Frontend</button>
+                <button class="filter-btn" data-filter="backend">Backend</button>
+                <button class="filter-btn" data-filter="laravel">Laravel</button>
+                <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+            </div>
+
+            <div class="row g-4" id="allProjectsContainer"></div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <a href="index.html#home" class="footer-logo">&lt;IA/&gt;</a>
+
+                <p>
+                    Designed & Built by
+                    <span class="accent-text">Inshal Akber</span>
+                </p>
+
+                <div class="footer-socials">
+                    <a href="https://github.com/InshalAkbar" target="_blank" aria-label="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/inshal-chohan-179337440/" target="_blank" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="mailto:inshalchohan752@gmail.com" aria-label="Email">
+                        <i class="bi bi-envelope"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Inshal Akber. All rights reserved.</span>
+                <span class="footer-code">&lt;/&gt; with passion</span>
+            </div>
+        </div>
+    </footer>
+
+    
+    <!-- FEEDBACK MODAL -->
+    <div class="feedback-modal" id="feedbackModal">
+
+        <div class="feedback-modal-overlay" id="feedbackModalOverlay"></div>
+
+        <div class="feedback-modal-content">
+
+            <button class="modal-close" id="feedbackModalClose">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+            <div class="feedback-modal-header">
+
+                <div class="feedback-icon-circle">
+                    <i class="bi bi-chat-square-heart"></i>
+                </div>
+
+                <h2>Share Your Feedback</h2>
+
+                <p class="feedback-subtitle">
+                    Your thoughts on
+                    <span id="feedbackProjectName" class="feedback-project-name">
+                        this project
+                    </span>
+                </p>
+
+            </div>
+
+            <form class="feedback-form" id="feedbackForm">
+
+                <div class="feedback-field">
+                    <label>Rate this project</label>
+                    <div class="rating-stars" id="ratingStars">
+                        <i class="bi bi-star" data-rating="1"></i>
+                        <i class="bi bi-star" data-rating="2"></i>
+                        <i class="bi bi-star" data-rating="3"></i>
+                        <i class="bi bi-star" data-rating="4"></i>
+                        <i class="bi bi-star" data-rating="5"></i>
+                    </div>
+                    <span class="rating-label" id="ratingLabel">Tap a star to rate</span>
+                </div>
+
+                <div class="feedback-field">
+                    <label for="feedbackName">Your Name</label>
+                    <input type="text" id="feedbackName" name="feedbackName" placeholder="Enter your name" required>
+                </div>
+
+                <div class="feedback-field">
+                    <label for="feedbackEmail">Your Email</label>
+                    <input type="email" id="feedbackEmail" name="feedbackEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="feedback-field">
+                    <label for="feedbackMessage">Your Feedback</label>
+                    <textarea id="feedbackMessage" name="feedbackMessage" rows="4" placeholder="Share your thoughts about this project..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary-custom feedback-submit">
+                    <span>Submit Feedback</span>
+                    <i class="bi bi-send"></i>
+                </button>
+
+                <div class="feedback-success" id="feedbackSuccess">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Thank you! Your valuable feedback has been submitted successfully.</span>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- PROJECT MODAL -->
+    <div class="project-modal" id="projectModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+
+        <div class="project-modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+            <div class="modal-image">
+                <img id="modalProjectImage" src="" alt="Project">
+                <video id="modalProjectVideo"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    style="display:none; width:100%; height:100%; object-fit:contain; background:#000;">
+                </video>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-top-row">
+                    <span id="modalProjectNumber" class="project-number">01</span>
+                    <span id="modalProjectType" class="modal-type-wrap"></span>
+                    <!-- UPDATED LIVE DEMO BUTTON -->
+                    <a href="#" id="modalImageLiveBtn" class="image-live-preview-btn" target="_blank">
+                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                    </a>
+                </div>
+
+                <h2 id="modalProjectTitle">Project Title</h2>
+                <p id="modalProjectDescription">Project description.</p>
+
+                <div id="modalProjectTech" class="project-tech"></div>
+
+                <div class="modal-buttons">
+                    <a href="#" id="modalGithub" target="_blank" class="btn btn-outline-custom">
+                        <i class="bi bi-github"></i> GitHub
+                    </a>
+
+                    <button type="button" id="modalFeedback" class="btn btn-primary-custom">
+                        <i class="bi bi-chat-dots"></i> Feedback
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" class="back-to-top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/projects.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/projects-page.js"></script>
+</body>
+
+</html>

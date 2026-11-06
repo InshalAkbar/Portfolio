@@ -513,9 +513,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const projectButtons = document.querySelectorAll("[data-project]");
 
-    projectButtons.forEach(button => {
-        button.addEventListener("click", function () {
-            const projectId = this.getAttribute("data-project");
+    function openProject(projectId) {
             const project = window.projects && window.projects[projectId];
             if (!project) return;
 
@@ -554,6 +552,8 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             if (modalNumber) modalNumber.textContent = project.number;
+            const modalType = document.getElementById("modalProjectType");
+            if (modalType && window.projectBadgeHTML) modalType.innerHTML = window.projectBadgeHTML(project);
             if (modalTitle) modalTitle.textContent = project.title;
             if (modalDescription) modalDescription.textContent = project.description;
 
@@ -588,6 +588,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (projectModal) projectModal.classList.add("active");
             document.body.style.overflow = "hidden";
+    }
+
+    window.openProjectModal = openProject;
+
+    projectButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            openProject(this.getAttribute("data-project"));
         });
     });
 
@@ -820,6 +827,9 @@ document.addEventListener("DOMContentLoaded", function () {
             { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg", alt: "Figma" },
             { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg", alt: "SSMS" },
             { url: "https://cdn.simpleicons.org/adobecreativecloud/DA1F26", alt: "Adobe CC" },
+            { url: "https://cdn.simpleicons.org/wordpress/3B9AD9", alt: "WordPress" },
+            { url: "https://cdn.simpleicons.org/shopify/7AB55C", alt: "Shopify" },
+            { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg", alt: "C#" },
             { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", alt: "HTML5" },
             { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", alt: "CSS3" },
             { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", alt: "JavaScript" },
@@ -1003,85 +1013,162 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =========================================================
-       NEW SERVICES 3D CAROUSEL LOGIC
+       SERVICES 3D CAROUSEL  (autoplay, drag/swipe, arrows, keyboard, mouse parallax)
        ========================================================= */
-    
-    const svcCards = document.querySelectorAll('.services-carousel-track .svc-card');
-    const totalCards = svcCards.length;
-    let activeIndex = 0;
-    
-    let accumulatedDelta = 0;
-    let scrollTimeout;
+    (function initServicesCarousel() {
+        const track = document.getElementById("servicesTrack");
+        const container = document.getElementById("servicesCarousel");
+        if (!track || !container) return;
 
-    function updateCarousel(index) {
-        activeIndex = index;
-        
-        svcCards.forEach((card, i) => {
-            let dist = (i - activeIndex + totalCards) % totalCards;
+        const cards = Array.from(track.querySelectorAll(".svc-card"));
+        const total = cards.length;
+        const prevBtn = document.getElementById("svcPrev");
+        const nextBtn = document.getElementById("svcNext");
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-            card.classList.remove('active');
-            
-            if (dist === 0) {
-                card.style.transform = `translateX(0) scale(1) rotateY(0deg)`;
-                card.style.zIndex = 10;
-                card.style.opacity = 1;
-                card.classList.add('active');
-            } else if (dist === 1) {
-                card.style.transform = `translateX(65%) scale(0.85) rotateY(-25deg)`;
-                card.style.zIndex = 5;
-                card.style.opacity = 0.6;
-            } else if (dist === totalCards - 1) {
-                card.style.transform = `translateX(-65%) scale(0.85) rotateY(25deg)`;
-                card.style.zIndex = 5;
-                card.style.opacity = 0.6;
-            } else {
-                card.style.transform = `translateX(100%) scale(0.5)`;
-                card.style.zIndex = 1;
-                card.style.opacity = 0;
-            }
-        });
-    }
+        let active = 0;
+        let entered = false;
+        let autoTimer = null;
+        let hovering = false;
+        let dragging = false;
+        let dragStartX = 0;
+        let dragMoved = 0;
+        let wheelAcc = 0;
+        let wheelTimer = null;
 
-    if (svcCards.length > 0) {
-        updateCarousel(0); 
+        function spacing() {
+            const cw = cards[0].offsetWidth || 380;
+            const room = container.clientWidth / 2 - cw * 0.34;
+            return Math.max(cw * 0.34, Math.min(cw * 0.9, room));
+        }
 
-        svcCards.forEach((card, index) => {
-            card.addEventListener('click', function(e) {
-                if (activeIndex !== index) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    updateCarousel(index);
+        function layout() {
+            const gap = spacing();
+            cards.forEach((card, i) => {
+                let d = ((i - active) % total + total) % total;
+                if (d > total / 2) d -= total;           // -1 | 0 | 1 (shortest way round)
+                const abs = Math.abs(d);
+
+                card.classList.toggle("active", d === 0);
+                card.classList.toggle("is-side", abs === 1);
+
+                if (!entered) {                           // stacked before the entrance animation
+                    card.style.transform = "translateX(0) translateZ(-260px) scale(.7)";
+                    card.style.opacity = 0;
+                    card.style.zIndex = 1;
+                    return;
                 }
+                if (d === 0) {
+                    card.style.transform = "translateX(0) translateZ(0) rotateY(0deg) scale(1)";
+                    card.style.opacity = 1;
+                    card.style.zIndex = 10;
+                } else if (abs === 1) {
+                    card.style.transform =
+                        `translateX(${d * gap}px) translateZ(-150px) rotateY(${-d * 32}deg) scale(.86)`;
+                    card.style.opacity = 0.78;
+                    card.style.zIndex = 5;
+                } else {
+                    card.style.transform = `translateX(${Math.sign(d) * gap * 1.4}px) translateZ(-300px) scale(.6)`;
+                    card.style.opacity = 0;
+                    card.style.zIndex = 1;
+                }
+            });
+        }
+
+        function go(index) {
+            active = ((index % total) + total) % total;
+            layout();
+            restartAuto();
+        }
+        const next = () => go(active + 1);
+        const prev = () => go(active - 1);
+
+        /* ---- autoplay ---- */
+        function restartAuto() {
+            clearInterval(autoTimer);
+            if (reduceMotion) return;
+            autoTimer = setInterval(() => {
+                if (!hovering && !dragging && !document.hidden) { active = (active + 1) % total; layout(); }
+            }, 5500);
+        }
+
+        /* ---- entrance animation (runs once when scrolled into view) ---- */
+        layout();
+        new IntersectionObserver((entries, obs) => {
+            if (!entries[0].isIntersecting) return;
+            obs.disconnect();
+            cards.forEach((c, i) => { c.style.transitionDelay = (i * 90) + "ms"; });
+            entered = true;
+            layout();
+            setTimeout(() => cards.forEach(c => { c.style.transitionDelay = ""; }), 1100);
+            restartAuto();
+        }, { threshold: 0.25 }).observe(container);
+
+        /* ---- click on a side card ---- */
+        cards.forEach((card, i) => {
+            card.addEventListener("click", e => {
+                if (dragMoved > 6) { e.preventDefault(); return; }
+                if (active !== i) go(i);
             });
         });
 
-        const carouselContainer = document.querySelector('.services-carousel-container');
-        
-        if (carouselContainer) {
-            carouselContainer.addEventListener('wheel', (e) => {
-                if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-                    e.preventDefault(); 
-                    
-                    accumulatedDelta += e.deltaX;
-                    const swipeThreshold = 80; 
-                    
-                    if (accumulatedDelta > swipeThreshold) {
-                        let nextIndex = (activeIndex + 1) % totalCards;
-                        updateCarousel(nextIndex);
-                        accumulatedDelta = 0;
-                    } else if (accumulatedDelta < -swipeThreshold) {
-                        let prevIndex = (activeIndex - 1 + totalCards) % totalCards;
-                        updateCarousel(prevIndex);
-                        accumulatedDelta = 0;
-                    }
-                    
-                    clearTimeout(scrollTimeout);
-                    scrollTimeout = setTimeout(() => {
-                        accumulatedDelta = 0;
-                    }, 200); 
-                }
-            }, { passive: false });
-        }
-    }
+        /* ---- arrows + keyboard ---- */
+        if (prevBtn) prevBtn.addEventListener("click", prev);
+        if (nextBtn) nextBtn.addEventListener("click", next);
+        container.addEventListener("keydown", e => {
+            if (e.key === "ArrowRight") { e.preventDefault(); next(); }
+            if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+        });
+
+        /* ---- drag / swipe (mouse + touch) ---- */
+        container.addEventListener("pointerdown", e => {
+            if (e.target.closest(".svc-arrow")) return;
+            dragging = true; dragMoved = 0; dragStartX = e.clientX;
+            container.classList.add("is-dragging");
+        });
+        window.addEventListener("pointermove", e => {
+            if (!dragging) return;
+            dragMoved = Math.max(dragMoved, Math.abs(e.clientX - dragStartX));
+        });
+        window.addEventListener("pointerup", e => {
+            if (!dragging) return;
+            dragging = false;
+            container.classList.remove("is-dragging");
+            const dx = e.clientX - dragStartX;
+            if (Math.abs(dx) > 55) { dx < 0 ? next() : prev(); }
+            setTimeout(() => { dragMoved = 0; }, 0);
+        });
+        window.addEventListener("pointercancel", () => { dragging = false; container.classList.remove("is-dragging"); });
+
+        /* ---- trackpad horizontal swipe ---- */
+        container.addEventListener("wheel", e => {
+            if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+            e.preventDefault();
+            wheelAcc += e.deltaX;
+            if (wheelAcc > 80) { next(); wheelAcc = 0; }
+            else if (wheelAcc < -80) { prev(); wheelAcc = 0; }
+            clearTimeout(wheelTimer);
+            wheelTimer = setTimeout(() => { wheelAcc = 0; }, 200);
+        }, { passive: false });
+
+        /* ---- hover: pause autoplay + mouse parallax / glare on the active card ---- */
+        container.addEventListener("pointerenter", () => { hovering = true; });
+        container.addEventListener("pointerleave", () => {
+            hovering = false;
+            cards.forEach(c => { c.style.removeProperty("--mx"); c.style.removeProperty("--my"); });
+        });
+        container.addEventListener("pointermove", e => {
+            const card = track.querySelector(".svc-card.active");
+            if (!card || reduceMotion) return;
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            card.style.setProperty("--mx", x.toFixed(3));
+            card.style.setProperty("--my", y.toFixed(3));
+        });
+
+        window.addEventListener("resize", layout);
+    })();
+
 
 });
