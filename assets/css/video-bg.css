@@ -10,7 +10,11 @@ body, body.projects-page { background: transparent; }
 .about-section, .projects-section, .contact-section { background: rgba(10, 15, 30, .45); }
 .skills-section, .services-section { background: rgba(12, 18, 33, .62); }
 .hero-section { background: linear-gradient(90deg, rgba(10,15,30,.7) 25%, rgba(10,15,30,.2) 60%, transparent); }
-.projects-page .cine { background: rgba(7, 12, 26, .55); }
+/* projects showcase: no video here, a solid colour sampled from the video's dark background */
+.projects-page .cine { background: #10141b; }
+.cine .cine-bg, .cine .orbit-aura, .cine .orbit-floor { display: none; }
+.cine .orbit-fade--l { background: linear-gradient(90deg, #10141b 8%, transparent); }
+.cine .orbit-fade--r { background: linear-gradient(270deg, #10141b 8%, transparent); }
 .footer { background: rgba(10, 15, 30, .75); }
 
 .sa-zoom { transform-origin: 50% 0; }

@@ -799,7 +799,7 @@ document.addEventListener("DOMContentLoaded", function () {
     /* ================= HERO BACKGROUND BALLS ================= */
 
     const techPit = document.getElementById("techPit");
-    const heroSection = document.querySelector(".hero-section");
+    const heroSection = techPit && techPit.parentElement; // the section that holds the balls
 
     if (techPit && heroSection) {
 
