@@ -38,11 +38,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const typingText = document.getElementById("typingText");
 
     const typingWords = [
-        "Web Developer",
-        "Frontend Developer",
-        "PHP Developer",
+        "Software Engineer",
+        "Full Stack Developer",
         "Laravel Developer",
-        "Full Stack Developer"
+        ".Net Developer",
+        "Frontend Developer",
+        "Backend Developer"
     ];
 
     let wordIndex = 0;

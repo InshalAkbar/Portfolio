@@ -66,6 +66,40 @@ window.projects = {
     },
 
 
+    project11: {
+        id: 11,
+        kind: "frontend",
+        stack: "Angular",
+        emoji: "🌊",
+        short: "An immersive Angular ocean website to explore marine life, underwater destinations and conservation stories.",
+        title: "AquaVista — Explore the Ocean",
+        category: "frontend angular",
+        image: "./assets/images/AquaVista_pic.png",
+        isVideo: false,
+        description: "An immersive ocean exploration website built with Angular. Visitors can discover marine creatures with category filters, explore underwater destinations, learn about ocean conservation and get in touch, all across a smooth, fully responsive multi-page experience.",
+        technologies: ["Angular", "TypeScript", "SCSS", "Angular Router", "Responsive Design"],
+        github: "https://github.com/InshalAkbar/AquaVista",
+        live: "https://inshalakbar.github.io/AquaVista/"
+    },
+
+
+    project12: {
+        id: 12,
+        kind: "frontend",
+        stack: "Angular",
+        emoji: "🏎️",
+        short: "A cinematic Angular hypercar showcase with interactive 3D cars, scroll animations and a live configurator.",
+        title: "AutoVerse — Beyond the Limits",
+        category: "frontend angular",
+        image: "./assets/images/AutoVerse_pic.png",
+        isVideo: false,
+        description: "A cinematic hypercar showcase built with Angular. It features interactive 3D car models in Three.js, GSAP and Lenis powered scroll storytelling, an engineering hotspot explorer, interior views and a live configurator for paint, wheels and interior.",
+        technologies: ["Angular", "TypeScript", "Three.js", "GSAP", "Lenis", "Responsive Design"],
+        github: "https://github.com/InshalAkbar/AutoVerse",
+        live: "https://inshalakbar.github.io/AutoVerse/"
+    },
+
+
     project1: {
         id: 1,
         kind: "fullstack",

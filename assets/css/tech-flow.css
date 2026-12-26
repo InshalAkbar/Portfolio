@@ -1,0 +1,28 @@
+/* Animated tech circuit in the hero */
+.tech-flow-wrap { width: 120%; margin-left: -10%; }
+.tech-flow { display: block; width: 100%; height: auto; overflow: visible; fill: none; }
+.tf-box { fill: rgba(17, 30, 54, .88); stroke: rgba(96, 165, 250, .35); stroke-width: 1.2; }
+.tech-flow text { fill: #fff; font: 600 14px Inter, sans-serif; text-anchor: middle; }
+
+/* wires and the electric current that runs along them */
+.tf-wire { stroke: rgba(59, 130, 246, .35); stroke-width: 1.6; }
+.tf-glow, .tf-current { stroke-linecap: round; stroke-dasharray: 18 82; animation: tfFlow 2s linear infinite; animation-delay: var(--d); }
+.tf-glow { stroke: rgba(56, 189, 248, .35); stroke-width: 7; }
+.tf-current { stroke: #7dd3fc; stroke-width: 2.2; }
+.tf-spark { fill: #e0f2fe; stroke: #38bdf8; stroke-width: 3; }
+.tf-node { fill: #38bdf8; stroke: rgba(56, 189, 248, .35); stroke-width: 5; animation: tfBlink 1.4s ease-in-out infinite; animation-delay: var(--d); }
+
+.tf-db { fill: #60a5fa; }
+.tf-gear { stroke: #93c5fd; stroke-width: 5; stroke-dasharray: 4 2.3; transform-box: fill-box; transform-origin: center; animation: tfSpin 4s linear infinite; }
+.tf-beat, .tf-trend { stroke: #22d3ee; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; animation: tfDraw 2.8s ease-in-out infinite; }
+.tf-cloud { fill: #60a5fa; }
+.tf-title { stroke: rgba(148, 163, 184, .6); stroke-width: 4; stroke-linecap: round; }
+.tf-bar { fill: #2f86d6; transform-box: fill-box; transform-origin: bottom; animation: tfBar 2.4s ease-in-out infinite; animation-delay: var(--d); }
+
+@keyframes tfFlow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes tfBlink { 50% { opacity: .45; } }
+@keyframes tfSpin { to { rotate: 360deg; } }
+@keyframes tfDraw { from { stroke-dashoffset: 100; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes tfBar { 50% { scale: 1 .65; } }
+@media (max-width: 991px) { .tech-flow-wrap { width: 100%; max-width: 520px; margin: 30px auto 0; } }
+@media (prefers-reduced-motion: reduce) { .tech-flow * { animation: none !important; } .tf-glow, .tf-current, .tf-spark { display: none; } }
